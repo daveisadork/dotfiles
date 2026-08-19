@@ -89,7 +89,7 @@ return {
     html = prettier,
     json = biome_or_prettier,
     jsonc = biome_or_prettier,
-    -- yaml = { prettier },
+    yaml = prettier,
     markdown = prettier,
     ["markdown.mdx"] = prettier,
     graphql = biome_or_prettier,

@@ -22,6 +22,18 @@ return {
     },
   },
   {
+    "folke/which-key.nvim",
+    -- Must NOT lazy-load on `keys`. which-key v3 registers buffer-local triggers
+    -- per mode from inside a vim.schedule, so a key fed back by lazy's stub lands
+    -- before the trigger exists (swallowed first press), and lazy's string-form
+    -- key stubs are normal-mode only, so visual mode never triggers the load.
+    event = "VeryLazy",
+    opts = function()
+      dofile(vim.g.base46_cache .. "whichkey")
+      return {}
+    end,
+  },
+  {
     "kkharji/sqlite.lua",
   },
   {
